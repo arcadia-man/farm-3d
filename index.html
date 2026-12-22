@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Farm in 3D</title>
+<meta name="claude:search" content="Interactive 3D model of a farm with three areas: a 120 by 25 ft dairy, a 120 by 25 ft button mushroom unit and a 70 by 70 ft compost yard. Pick an area, turn and zoom it, lift the roofs and walk inside. Tap real wall switches for fans, sprinklers, mist, lights, blowers and steam, milk cows with a bucket milking machine, move a crop calendar through six mushroom rooms, and follow one compost batch from straw to spawned bags. Lists plan mistakes that were corrected.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/style.css"></head><body>
+<div id="load">Building the farm…</div>
+<canvas id="c" aria-label="3D model of the dairy plot. Drag to turn, scroll or pinch to zoom."></canvas>
+<div id="pins"></div>
+<div id="hud">
+<div id="top"><header><h1>Farm in 3D</h1><div id="site" role="group" aria-label="Choose an area"></div></header>
+<div id="tog">
+<button id="t-roof" aria-pressed="true">Roofs</button><button id="t-night" aria-pressed="false">Night</button><button id="t-net" class="d" aria-pressed="false">Net</button><button id="t-rain" hidden></button><button id="t-cool" hidden></button><button id="t-under" class="d" aria-pressed="false">Drains</button><button id="t-move" class="d" aria-pressed="false">Movement</button><span id="xt" hidden style="display:contents"></span><button id="t-pins" aria-pressed="true">Labels</button><details id="swp"><summary>Switches</summary><div></div></details>
+<details id="chk"><summary>Plan checks (14)</summary><div id="ckx" hidden></div><div id="ckd">
+<strong>Safety first</strong>
+<ul><li><b>Mixing slurry releases poisonous gas.</b> The shop stands on this tank. Before the mixer runs, empty the shop, open its shutters, and move people and animals away. Switch it on from outside and stay out at least 30 minutes after it stops. Never enter the tank, even when it looks empty. Have an engineer approve a shop above a mixed tank.</li>
+<li><b>Mosquito fog must be cold mist, not hot smoke.</b> Hot foggers use fuel and heat, which is a fire risk beside dry fodder. Keep insecticide away from milk, feed, water and udders, and never use it every day.</li>
+<li><b>The bunker walls hold silage up to 15 ft high.</b> Have a structural engineer design them, and the wide joined roof too.</li></ul>
+<strong>Problems for the people working here</strong>
+<ul><li><b>The slurry tank is small.</b> At about 1.2 m³ a day it fills in roughly two weeks. Fix who empties it before you build.</li>
+<li><b>The tractor and trolley do not fit in the yard.</b> Together they are about 24 ft long and the yard is 15 ft, so the tractor stands on the road while unloading.</li>
+<li><b>The feed alley is tighter than 4 ft.</b> The trough takes nearly 2 ft, so feed is carried by hand from the fodder store door.</li>
+<li><b>The stay room is tight inside.</b> After walls, the washroom is about 2.8 ft deep and the sleeping part about 6.3 ft long. A 6 ft bed fits, a 7 ft bed does not.</li>
+<li><b>Washroom waste needs its own septic tank.</b> Never send it to the slurry tank. I drew it under the yard, about 90 ft from the borewell. It needs a tractor-proof cover and an approved place for the overflow.</li>
+<li><b>A closed net slows the breeze.</b> Keep the fans running whenever it is down, and roll it up on hot, still nights if the cows start to pant.</li>
+<li><b>The plan shows no drinking water for the cows.</b> I drew a water bowl between every two stalls.</li>
+<li><b>The path starts as a narrow gap.</b> For its first 30 ft it is 5 ft wide between two 15 ft walls.</li></ul>
+<strong>Problems in the layout</strong>
+<ul><li><b>One gutter carries all the roof water.</b> If leaves block it, water spills onto the path. It needs a leaf guard, an overflow outlet, and cleaning before every rainy season.</li>
+<li><b>The dry fodder store holds less.</b> A 2.6 ft feed aisle now runs through it, so stack bales higher or expect about 5 to 6 months of stock. Fit a rail so bales cannot fall on people.</li>
+<li><b>The borewell is under the roof.</b> I drew a yellow removable panel above it so the pump can be lifted out.</li></ul>
+<strong>What I assumed</strong>
+<p>The plan gives floor sizes and the two 15 ft heights. I chose everything else: 6 ft boundary wall, 10 ft rooms, roof heights and slopes, gutter and pipe positions, clear roof sheets for daylight, an 8 ft deep tank, doors, colours and materials. The daily work times are only an example. Light and fan counts are estimates for an electrician to confirm.</p>
+<p style="margin-top:10px"><strong>Guidance used</strong><br><a href="https://open.alberta.ca/dataset/e13aee31-649a-4cc0-bdd5-fe502621cf48/resource/1a96a195-e04c-4b0d-b54c-d0ddd8786fe9/download/af-lighting-for-dairy-operations.pdf">Barn light levels</a>, <a href="https://teagasc.ie/wp-content/uploads/2025/05/Lighting_effects_in_dairy_cow_housing.pdf">night lights for cows</a>, <a href="https://bookstore.ksre.ksu.edu/download/sprinkler-systems-for-cooling-dairy-cows-at-a-feed-line_MF2401">sprinkler timing</a>, <a href="https://infralens.in/code/IS-2470-Part-2-1985">septic distances</a>.</p>
+</div></details></div></div>
+<div id="mid"><section id="info" aria-live="polite" hidden><h2></h2><p></p><p id="chkline"></p><button aria-label="Close">×</button><button id="imin" aria-label="Show less text" aria-pressed="false">Less</button><div id="xp" hidden></div><div id="mk"><div class="row"><button id="mb" aria-pressed="false">Start milking</button><button id="mn">Next cow</button></div><div class="big"><div><b id="ml">0.0 L</b>this cow</div><div><b id="mv">0 kPa</b>vacuum</div><div><b id="mt">0 of 15</b>cows done</div></div><details><summary>How to use it safely</summary><ul><li><b>The machine:</b> one motor and vacuum pump on a trolley, a 25 litre steel bucket, a pulsator on the lid, and a claw with four cups.</li><li><b>Before:</b> wash and dry the teats, then hand-strip the first milk into a cup and look for lumps.</li><li><b>During:</b> about 45 kPa of vacuum and 60 pulses a minute. More vacuum hurts the teats.</li><li><b>After:</b> close the vacuum first, then let the cups drop. Dip each teat, and keep the cow standing for 20 minutes.</li><li><b>Empty the bucket</b> after every two cows. Wash the cups and pipes with hot water after each milking.</li></ul></details></div><div id="ex"><div class="row"><button id="e1" aria-pressed="true">Now</button><button id="e2" aria-pressed="false">Stage 2</button><button id="e3" aria-pressed="false">Stage 3</button></div><p id="et"></p>
+<strong>Build these now, so later work is cheap</strong>
+<ul><li><b>Back half of the bunker:</b> steel posts with bolted concrete panels, not a cast wall. It can be taken apart for stage 2.</li>
+<li><b>Same 8 ft bay everywhere:</b> one post size, one roof sheet length, one stall kit.</li>
+<li><b>Capped ends:</b> leave a closed tee on the water, dung and cable lines at the bunker and at the east wall.</li>
+<li><b>East wall:</b> let the roof stand on posts, so this wall can be opened later.</li>
+<li><b>Pipes and power:</b> size the dung pipe, rain pipe and main panel for 45 cows. Digging again costs more than a bigger pipe.</li></ul></div>
+<div id="sv"><ul><li><b>One trench under the path:</b> rain, dung and washroom pipes, each separate, in one digging.</li>
+<li><b>One yellow tray over the cows:</b> cable, sprinkler pipe, mist pipe, lights and fans on one support.</li>
+<li><b>One set of posts, 8 ft apart:</b> they carry the roof, tray, nets and rain pipes.</li>
+<li><b>One roof and one gutter</b> in place of four roofs with their own gutters.</li>
+<li><b>One service room:</b> borewell, pump, inverter, main panel and mist unit are side by side, so pipes and cables stay short.</li>
+<li><b>Shared walls:</b> bunker, rooms and stores use the same walls and the boundary wall.</li></ul>
+<strong>Never combine these</strong>
+<ul><li>Mist chemical and drinking or sprinkler water. Keep separate pipes and tanks.</li><li>Dung, washroom waste and rain water. Keep three separate pipes.</li><li>Drinking water stays overhead, never in the drain trench.</li><li>Cable sits above the water pipes, in a sealed conduit with earth-leakage protection.</li></ul></div><div id="nt"><button id="nb" aria-pressed="false">Lower net</button>
+<ul><li><b>Roll-up net:</b> south side, east side, north-east end and the path entrance. Each net winds onto a pipe with a small motor. A hand crank works in a power cut.</li>
+<li><b>Fixed net:</b> the small gaps high under the roof, which nobody needs to open.</li>
+<li><b>Mesh:</b> about 16 holes per inch, in strong UV-treated nylon. This stops mosquitoes, flies and wasps.</li>
+<li><b>Bottom edge:</b> a weighted pipe rests on the wall, so no gap is left. At the path, two overlapping flaps let people push through.</li>
+<li><b>Evening:</b> run the mist, wait, then lower the net at dusk with the fans on.</li>
+<li><b>Morning:</b> roll it up, except on days when wasps or flies are bad. Wasps and most biting flies come in the day.</li>
+<li><b>Fire safety:</b> never tie or lock the path flaps. Cows and people must get out fast.</li>
+<li><b>Care:</b> wash dust off every month and mend holes the same day.</li></ul></div><div id="fg"><button id="fb" aria-pressed="false">Start mist</button>
+<ul><li><b>One place:</b> a 40 litre tank, pump, timer and switch on the wall beside the pump room.</li>
+<li><b>Pipes:</b> green line with 16 fine nozzles, about 8 ft apart. Over the cows it shares the tray with the lights, fans and sprinklers.</li>
+<li><b>No nozzles:</b> feed trough, milk shop, stay room, fodder and concentrate.</li>
+<li><b>Daily:</b> about 1 minute after morning milking and 1 minute at dusk after evening milking. Add a third run only in the heavy season. Use a plant-oil repellent, such as lemongrass or citronella, that your vet accepts for milking cows.</li>
+<li><b>Insecticide:</b> only when there is an outbreak, with a product whose label allows it in a dairy shed. Follow the label on moving cows out.</li>
+<li><b>Before each run:</b> take milk and cans out, cover feed and water, stop the fans, send people out.</li>
+<li><b>Stop breeding:</b> keep the slurry lid shut, put fine mesh on the vent pipe, flush the drains daily, and empty any standing water every week. This matters more than the mist.</li></ul></div><div id="tk"><label for="tl">Tank level <output id="tv" for="tl"></output></label><input id="tl" type="range" min="5" max="100" value="60"><p id="td"></p><button id="tm" aria-pressed="false">Start mixer</button>
+<ul><li><b>Only slurry goes in.</b> The path is under the roof, the dung gutter is covered, and a hump with a cross-drain stops yard rain. The lid is raised and sealed.</li>
+<li><b>Mixer:</b> a sealed submersible type on a rail, lifted out through the lid for repair. Run it before pumping out.</li>
+<li><b>Level:</b> a float moves the pointer on the yard wall. Add a sensor with an alarm at 90%.</li>
+<li><b>Danger:</b> mixing releases poisonous gas. Empty the shop first, switch on from outside, and stay out at least 30 minutes after it stops. A water trap on the dung pipe stops gas reaching the cows.</li></ul></div><div id="lplan"><div class="row"><button id="lm" aria-pressed="true">Milking time</button><button id="lr" aria-pressed="false">Night rest</button></div>
+<ul><li><b>Cow rows:</b> 13 waterproof LED tubes, 20 W, above the cows’ rear where the milker works. Aim for 200 lux.</li>
+<li><b>Feed alley:</b> 5 sealed lights, 10 W. Aim for 100 lux.</li>
+<li><b>Night lamps:</b> 4 dim red lamps, about 7 W, so the cows can rest and you can still check them.</li>
+<li><b>Path between the stores:</b> 3 wall lights, 10 W, on a motion sensor.</li>
+<li><b>Yard and gate:</b> one 50 W flood light on a motion sensor, aimed down.</li>
+<li><b>Shop and rooms:</b> 2 tubes in the shop, one light in each room, sealed fitting in the washroom.</li>
+<li><b>Fodder store:</b> 2 sealed lights near the door, away from the bales, with the switch outside.</li></ul>
+<p>All lights on use about 500 W. Give milking lights, night lamps and room lights separate switches, and put them on the inverter. Use warm-white or neutral light, with covers that can be hosed down.</p></div><div id="jobn"><button id="jp">Previous</button><button id="jx">Next</button><span id="jc"></span></div></section>
+<div id="walk" hidden><button data-m="l" aria-label="Turn left">↶</button><button data-m="f" aria-label="Walk forward">↑</button><button data-m="b" aria-label="Walk back">↓</button><button data-m="r" aria-label="Turn right">↷</button></div></div>
+<div id="toast" role="status" hidden></div><nav id="views" aria-label="Views"></nav>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/surroundings.js"></script>
+<script src="src/dairy.js"></script>
+<script src="src/people.js"></script>
+<script src="src/dairy-underground.js"></script>
+<script src="src/switches.js"></script>
+<script src="src/milking.js"></script>
+<script src="src/app.js"></script>
+<script src="src/mushroom.js"></script>
+<script src="src/compost.js"></script>
+<script src="src/areas.js"></script>
+</body></html>

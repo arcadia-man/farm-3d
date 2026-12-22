@@ -1,0 +1,11 @@
+{
+  "name": "farm-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D model of a dairy, a mushroom farm and a compost yard",
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "build": "node tools/build.js"
+  },
+  "engines": { "node": ">=18" }
+}
